@@ -1,4 +1,3 @@
-function arithmeticOperations() {
   function add(left, right) {
     if (left === null || left === undefined || right === null || right === undefined) {
       return { ok: false, error: "Inputs cannot be null or undefined." };
