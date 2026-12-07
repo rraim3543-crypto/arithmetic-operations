@@ -1,74 +1,64 @@
 function arithmeticOperations() {
-
-    // Екі санды тексеру
-    function checkNumbers(a, b) {
-        if (a === null || b === null || a === undefined || b === undefined) {
-            return "Error: мәндер бос болмауы керек!";
-        }
-
-        if (typeof a !== "number" || typeof b !== "number" ||
-            !Number.isFinite(a) || !Number.isFinite(b)) {
-            return "Error: тек сандар енгізілуі керек!";
-        }
-
-        if (a < 0 || b < 0) {
-            return "Error: теріс сандар қабылданбайды!";
-        }
-
-        return null;
+  function add(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
     }
 
-    function add(a, b) {
-        const error = checkNumbers(a, b);
-        if (error) return { ok: false, error };
+    return { ok: true, value: left + right };
+  }
 
-        return { ok: true, value: a + b };
+  function subtract(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
     }
 
-    function subtract(a, b) {
-        const error = checkNumbers(a, b);
-        if (error) return { ok: false, error };
+    return { ok: true, value: left - right };
+  }
 
-        return { ok: true, value: a - b };
+  function multiply(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
     }
 
-    function multiply(a, b) {
-        const error = checkNumbers(a, b);
-        if (error) return { ok: false, error };
+    return { ok: true, value: left * right };
+  }
 
-        return { ok: true, value: a * b };
+  function divide(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
+    }
+    if (right === 0) {
+      return { ok: false, error: "Division by zero is not allowed." };
     }
 
-    function divide(a, b) {
-        const error = checkNumbers(a, b);
-        if (error) return { ok: false, error };
+    return { ok: true, value: left / right };
+  }
 
-        if (b === 0) {
-            return {
-                ok: false,
-                error: "Error: нөлге бөлуге болмайды!"
-            };
-        }
-
-        return { ok: true, value: a / b };
-    }
-
-    return {
-        add,
-        subtract,
-        multiply,
-        divide
-    };
+  return { add, subtract, multiply, divide };
 }
 
 module.exports = arithmeticOperations;
-
-
-// Тексеру мысалдары
-const calculator = arithmeticOperations();
-
-console.log("Қосу:", calculator.add(20, 10));
-console.log("Азайту:", calculator.subtract(20, 10));
-console.log("Көбейту:", calculator.multiply(20, 10));
-console.log("Бөлу:", calculator.divide(20, 10));
-console.log("Қате тексеру:", calculator.divide(20, 0));
